@@ -38,7 +38,7 @@ const RULES = { text: plain, long: plain, lines: (v, f) => plain(v, f) || (/\n\s
   heading: (v, f) => plain(v, f) || fit(v), alt: (v, f) => plain(v, f) || (/"/.test(v) ? 'No double quote marks.' : ''),
   youtube: (v, f) => ytId(v) || (!v && f.optional) ? '' : 'That does not look like a YouTube link or video ID.', chips: v => (v && v.length) ? '' : 'Add at least one.',
   path: v => !/^\/([a-z0-9]+(-[a-z0-9]+)*\/)+$/.test(v || '') ? 'Use lowercase letters, numbers, and hyphens with a slash at each end, like /my-page/.' : RESERVED.includes(v) ? 'That address is already used by another part of the site.' : '',
-  number: v => Number.isInteger(+v) && +v > 0 ? '' : 'Use a whole number.', bool: () => '', focus: () => '',
+  number: (v, f) => !(Number.isInteger(+v) && +v > 0) ? 'Use a whole number.' : (f.lo && +v < f.lo) || (f.hi && +v > f.hi) ? `Use a number from ${f.lo} to ${f.hi}.` : '', bool: () => '', focus: () => '',
   select: (v, f) => !v ? 'Choose one.' : opts(f).some(o => o[0] === v) ? '' : 'This points at something that is no longer there. Choose again.',
   url: v => /^https:\/\/\S+$/.test(v || '') ? '' : 'Use a full link starting with https://', image: (v, f) => v || f.optional ? '' : 'Choose an image.' };
 const ruleOf = (f, v) => RULES[f.type](v, f);

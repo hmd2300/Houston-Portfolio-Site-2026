@@ -32,4 +32,7 @@ ok('menu, footer, settings', () => { const M = load(); M.navigation.menu.reverse
   const F = save(M); assert.deepEqual(F.navigation.menu, [...F0.navigation.menu].reverse()); assert.equal(F.navigation.footer[0].links.length, F0.navigation.footer[0].links.length - 1); assert.deepEqual(F.navigation.footer[1], F0.navigation.footer[1]);
   assert.equal(F.site.emailLink, 'mailto:new@example.com?subject=Inquiry%20via%20houstondragna.com'); assert.equal(F.site.knowsAbout.at(-1), 'Live sound'); assert.equal(F.site.url, F0.site.url); });
 ok('page heading and intro go to the right page', () => { const M = load(); M.video.page.heading = 'Film'; const F = save(M); assert.equal(F.pages.pages.video.heading, 'Film'); assert.equal(F.pages.pages.video.lastmod, '2030-01-02'); assert.deepEqual(Object.keys(changed(F, F0)), ['content/pages.json']); });
+ok('client logos: reorder, resize, remove, add', () => { const M = load(), L = M.home.clients.items; assert.equal(L[0].size, F0.home.clients.items[0].size); assert.equal(L.find(x => x.name === 'Heatwave').size, 100); L.reverse(); L[0].size = 120; L.pop(); L.push({ name: 'New Co', logo: '/ASSETS/Logos/Clients/fio.svg', size: 100 });
+  const F = save(M).home.clients.items, O = F0.home.clients.items; assert.equal(F.length, O.length); assert.deepEqual(F[0], { ...O[O.length - 1], size: 120 }); assert.deepEqual(F[1], O[O.length - 2]);
+  assert.deepEqual(F[F.length - 1], { name: 'New Co', logo: '/ASSETS/Logos/Clients/fio.svg' }); });
 console.log(`${n} adapter checks passed`);

@@ -6,7 +6,7 @@ let imp = null;
 const MAXEDGE = 2500, ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif';
 const slug = n => String(n).replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'image';
 const folderOf = p => { const m = p.match(/\/PAGES\/(.+)\/[^/]+$/); return m ? m[1].split('/').pop() : p.split('/').slice(-2, -1)[0] || 'Other'; };
-const allImages = () => [...Object.keys(cur._up || {}), ...Object.keys(MEDIA)];
+const allImages = () => [...Object.keys(cur._up || {}), ...Object.keys(MEDIA).filter(p => !/\.svg$/i.test(p))];
 function targetOf(t) {
   if (t.mode === 'add') { const r = resolve(t.list); return r && { def: r.def, list: r.data, label: r.def.label, one: r.def.one, room: r.def.max ? r.def.max - r.data.length : 99, tf: r.def.fields.find(f => f.k === 'alt' || f.k === 'caption') }; }
   const r = resolve(t.path); if (!r) return null;
@@ -32,7 +32,7 @@ function drawImport(focus) { const s = imp.single, n = allImages().length;
     <ul class="trows" id="imp-rows">${imp.rows.map(rowHTML).join('')}</ul><p class="fine" id="imp-note"></p>
     ${s ? `<p class="fine">The description stays as it is. Update it if the new picture shows something different.</p>` : `<label class="btn small line" style="justify-self:start">${I.plus}Add more${fileInput(true)}</label>`}`,
     `${!s && imp.T.list.length ? `<div class="footl"><span>Put at the</span><div class="seg" role="group" aria-label="Where to put them"><button data-place="start" aria-pressed="${imp.place === 'start'}">Start</button><button data-place="end" aria-pressed="${imp.place === 'end'}">End</button></div></div>` : `<button class="btn small line" data-src>Back</button>`}<button class="btn primary" id="imp-go" disabled></button>`, true); trayChrome(); }
-  else { const fs = ['All', ...(Object.keys(cur._up || {}).length ? ['New'] : []), ...[...new Set(Object.keys(MEDIA).map(folderOf))].sort()];
+  else { const fs = ['All', ...(Object.keys(cur._up || {}).length ? ['New'] : []), ...[...new Set(Object.keys(MEDIA).filter(p => !/\.svg$/i.test(p)).map(folderOf))].sort()];
     sheet(layer2, 'imp-h', 'Your site images', `<div class="field"><label class="vh" for="lib-q">Search by name</label><input type="search" id="lib-q" placeholder="Search by name" value="${esc(imp.q)}" autocomplete="off"></div>
       <div class="folders" id="lib-f">${fs.map(f => `<button data-folder="${esc(f)}" aria-pressed="${f === imp.folder}">${esc(f)}</button>`).join('')}</div><ul class="lib" id="lib-grid"></ul>`,
       `<button class="btn small line" data-src>Back</button><button class="btn primary" id="lib-go" disabled></button>`, true); libGrid(); }

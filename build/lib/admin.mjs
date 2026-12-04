@@ -32,6 +32,10 @@ function mediaIndex(ROOT) {
     const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p); else if (/\.(jpe?g|png|webp)$/i.test(e.name)) {
       const f = path.join(ROOT, p), s = imageSize(f), t = THUMB('/' + p), small = t !== '/' + p && fs.existsSync(path.join(ROOT, t));
       if (s) out['/' + p] = { t: webPath(small ? t : '/' + p), w: s.w, h: s.h, kb: Math.max(1, Math.round(fs.statSync(f).size / 1024)) }; } } };
+  const logos = 'ASSETS/Logos/Clients';
+  if (fs.existsSync(path.join(ROOT, logos))) for (const n of fs.readdirSync(path.join(ROOT, logos)).filter(n => /\.svg$/i.test(n)).sort()) {
+    const f = path.join(ROOT, logos, n), svg = fs.readFileSync(f, 'utf8'), vb = ((svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 1 1').trim().split(/[\s,]+/).map(Number);
+    out[`/${logos}/${n}`] = { t: 'data:image/svg+xml,' + encodeURIComponent(svg.replace(/currentColor/g, '#8B8B92').replace(/<svg\b/, '<svg fill="#8B8B92"')), w: Math.round(vb[2]), h: Math.round(vb[3]), kb: Math.max(1, Math.round(fs.statSync(f).size / 1024)) }; }
   walk('ASSETS/IMAGES/PAGES'); if (fs.existsSync(path.join(ROOT, 'ASSETS/Social Share'))) walk('ASSETS/Social Share');
   return out;
 }

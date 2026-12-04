@@ -22,6 +22,64 @@
     "mark": "HD © 2026",
     "since": "Est. 2015 · 11 yrs"
   },
+  "clients": {
+    "label": "Brands I have worked with",
+    "items": [
+      {
+        "name": "Fender",
+        "logo": "/ASSETS/Logos/Clients/fender.svg",
+        "size": 104
+      },
+      {
+        "name": "Fio",
+        "logo": "/ASSETS/Logos/Clients/fio.svg",
+        "size": 94
+      },
+      {
+        "name": "PreSonus",
+        "logo": "/ASSETS/Logos/Clients/presonus.svg",
+        "size": 98
+      },
+      {
+        "name": "The Vigil Project",
+        "logo": "/ASSETS/Logos/Clients/the-vigil-project.svg",
+        "size": 90
+      },
+      {
+        "name": "LSU",
+        "logo": "/ASSETS/Logos/Clients/lsu.svg",
+        "size": 84
+      },
+      {
+        "name": "Rêve Coffee Lab",
+        "logo": "/ASSETS/Logos/Clients/reve-coffee.svg",
+        "size": 112
+      },
+      {
+        "name": "Fender Studio",
+        "logo": "/ASSETS/Logos/Clients/fender-studio.svg"
+      },
+      {
+        "name": "Novum Records",
+        "logo": "/ASSETS/Logos/Clients/novum-records.svg",
+        "size": 98
+      },
+      {
+        "name": "44 Pro",
+        "logo": "/ASSETS/Logos/Clients/44-pro.svg",
+        "size": 92
+      },
+      {
+        "name": "Clever Supply Co.",
+        "logo": "/ASSETS/Logos/Clients/clever-supply-co.svg",
+        "size": 88
+      },
+      {
+        "name": "Heatwave",
+        "logo": "/ASSETS/Logos/Clients/heatwave.svg"
+      }
+    ]
+  },
   "design": {
     "eyebrow": "Brand systems & key art",
     "title": "Design",

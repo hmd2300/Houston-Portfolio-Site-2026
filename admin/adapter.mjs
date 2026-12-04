@@ -29,6 +29,7 @@ export function toAdmin(F, has = () => true) {
     home: {
       slides: keyed(h.slides, x => ({ image: origOf(x.image, has), focus: parseInt(x.focusY || '50', 10), phone: 50 })),
       heroMeta: clone(h.heroMeta), design: row('design'), photo: row('photo'),
+      ...(h.clients ? { clients: { label: h.clients.label, items: keyed(h.clients.items, x => ({ name: x.name, logo: x.logo, size: x.size || 100 })) } } : {}),
       video: { ...pick(h.video, ['eyebrow', 'title', 'more']), feature: clone(h.video.feature) },
       about: { ...pick(h.about, ['eyebrow', 'title', 'cta']), paragraphs: [...h.about.paragraphs], portrait: clone(h.about.portrait) },
       contact: clone(h.contact),
@@ -63,6 +64,8 @@ export function toFiles(M, F0, { today = new Date().toISOString().slice(0, 10), 
     if (!(src && src.focusY && parseInt(src.focusY, 10) === m.focus)) opt(o, 'focusY', m.focus === 50 ? undefined : `${m.focus}%`, undefined); });
   /* the phone framing is not stored: it is baked into the slide's phone crop when a new slide is published */
   Object.assign(h.heroMeta, mh.heroMeta);
+  if (h.clients && mh.clients) { h.clients.label = mh.clients.label;
+    h.clients.items = relist(F0.home.clients.items, mh.clients.items, (o, m) => { put(o, 'name', m.name); put(o, 'logo', m.logo); opt(o, 'size', +m.size === 100 ? undefined : +m.size, undefined); }); }
   for (const k of ['design', 'photo']) { Object.assign(h[k], pick(mh[k], ['eyebrow', 'title', 'more'])); h[k].picks = relist(F0.home[k].picks, mh[k].picks, pic); }
   Object.assign(h.video, pick(mh.video, ['eyebrow', 'title', 'more'])); Object.assign(h.video.feature, { youtube: ytId(mh.video.feature.youtube), alt: mh.video.feature.alt });
   Object.assign(h.about, pick(mh.about, ['eyebrow', 'title', 'cta'])); h.about.paragraphs = [...mh.about.paragraphs]; Object.assign(h.about.portrait, mh.about.portrait);

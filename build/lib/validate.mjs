@@ -85,6 +85,23 @@ export function validate(c, ROOT) {
   /* ---------- home ---------- */
   const h = c.home;
   if (!h.slides.length) err('Home > header images', 'needs at least one.');
+  if (h.clients) {
+    const k = h.clients, seen = new Set();
+    text('Home > client logos > label', k.label);
+    if (!Array.isArray(k.items)) err('Home > client logos', 'should be a list.');
+    (Array.isArray(k.items) ? k.items : []).forEach((it, i) => { const w = `Home > client logo ${i + 1}`;
+      alt(`${w} name`, it.name);
+      if (!it.logo || typeof it.logo !== 'string') return err(w, 'has no logo file.');
+      if (!it.logo.startsWith('/ASSETS/')) return err(w, `logo "${it.logo}" must live in the ASSETS folder.`);
+      if (!/\.svg$/i.test(it.logo)) return err(w, 'the logo must be an SVG file.');
+      if (!has(it.logo)) return err(w, `logo file not found: ${decodeURIComponent(it.logo)}`);
+      const svg = fs.readFileSync(path.join(ROOT, decodeURIComponent(it.logo)), 'utf8');
+      const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1];
+      if (!vb || vb.trim().split(/[\s,]+/).length !== 4) err(w, 'the logo file has no viewBox, so it cannot be sized.');
+      if (/<script|\son\w+\s*=|<image|<foreignObject|<style/i.test(svg)) err(w, 'the logo file contains something other than plain shapes.');
+      if (it.size != null && !(Number.isInteger(it.size) && it.size >= 50 && it.size <= 200)) err(w, 'size should be a whole number from 50 to 200 (100 is normal).');
+      if (seen.has(it.logo)) err(w, 'is listed twice.'); seen.add(it.logo); });
+  }
   h.slides.forEach((s, i) => { const w = `Home > header image ${i + 1}`;
     if (!s.image || !has(s.image)) err(w, `file not found: ${decodeURIComponent(s.image || '')}`);
     if (s.focusY && !/^\d{1,3}%$/.test(s.focusY)) err(w, 'focus point should be a percentage like 21%.'); });

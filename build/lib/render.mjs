@@ -1,6 +1,7 @@
 // Every piece of generated markup lives here. Each function returns a string.
 // The output is byte-for-byte what the hand-built pages contained, so a change
 // in a content file is the only thing that can change a page.
+import fs from 'node:fs';
 import { studyBody } from './study.mjs';
 import { SECTIONS } from './content.mjs';
 
@@ -8,6 +9,28 @@ import { esc, attr, dash, THUMB, VIEW, FALLBACK, YT_THUMB, YT_FALLBACK, YT_WATCH
 
 /* ---------- home ---------- */
 export const home = {
+  /* The moving strip of client logos between the hero and the first section.
+     Each logo is a one-colour SVG in ASSETS/Logos/Clients. Its outline is
+     written into the page once and stamped per item. Drawn height is evened
+     out by shape, so a wide wordmark and a square badge carry the same
+     weight; "size" in the content file nudges one logo up or down (100 is normal). */
+  clients: c => {
+    const k = c.home.clients;
+    if (!k || !(k.items || []).length) return '';
+    const logos = k.items.map((it, i) => {
+      const svg = fs.readFileSync(c.fileOf(it.logo), 'utf8');
+      const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1].trim().split(/[\s,]+/).map(Number);
+      const a = vb[2] / vb[3];
+      return { id: 'cl-' + i, name: it.name, vb: vb.join(' '), a: +a.toFixed(4), h: +(Math.pow(3 / a, .55) * ((it.size || 100) / 100)).toFixed(3),
+        body: svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/, '').trim() };
+    });
+    return `  <section class="clients reveal" data-clients data-c="chart">\n` +
+      `    <svg class="clients-sprite" aria-hidden="true" focusable="false"><defs>` + logos.map(l => `<symbol id="${l.id}" viewBox="${l.vb}">${l.body}</symbol>`).join('') + `</defs></svg>\n` +
+      `    <div class="clients-rail" role="group" tabindex="0" aria-label="${attr(k.label)}. Drag, swipe or use the arrow keys to spin.">\n` +
+      `      <div class="clients-drift"><ul class="clients-track">\n` +
+      logos.map(l => `        <li style="--h:${l.h};--a:${l.a}"><svg class="cl-logo" viewBox="${l.vb}" role="img" aria-label="${attr(l.name)}" focusable="false"><use href="#${l.id}"/></svg></li>`).join('\n') +
+      `\n      </ul></div>\n    </div>\n  </section>\n`;
+  },
   slides: c => c.home.slides.map((s, i) =>
     `          <div class="slide${i === 0 ? ' active' : ''}"${s.focusY ? ` style="--fy:${s.focusY}"` : ''} data-bg="${s.image}"></div>`).join('\n'),
   heroName: (c, r) => {

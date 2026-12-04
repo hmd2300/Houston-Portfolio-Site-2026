@@ -36,6 +36,11 @@ const SECTIONS = [
   G('home', 'Home', { lede: 'Everything on the home page, top to bottom.', parts: [
     L('slides', 'Hero slideshow', 'slide', { view: 'image', add: 'images', folder: 'Home', hero: true, minEdge: 2000, min: 1, max: 8, note: 'The full-screen images behind your name. Wide images work best.', fields: [{ k: 'focus', k2: 'phone', label: 'What stays in frame', type: 'focus', say: 'wide-screen framing moved' }, { k: 'phone', type: 'focus', label: 'Phone crop', part: true, say: 'phone crop moved' }], blank: { focus: 50, phone: 50 } }),
     G('heroMeta', 'Hero corner text', { cols: true, fields: [Txt('location', 'Location', { max: 28 }), Txt('mark', 'Mark', { max: 28 }), Txt('since', 'Since', { max: 28 })] }),
+    G('clients', 'Client logos', { fields: [Txt('label', 'What screen readers hear', { max: 60, hint: 'The strip has no visible heading, so this names it for people using screen readers.' })], parts: [
+      L('items', 'Logos', 'logo', { view: 'rows', logo: true, min: 3, thumb: it => it.logo, note: 'The moving strip between the header and the Design row, in this order. A new brand needs its logo as a one-color SVG in ASSETS/Logos/Clients first; ask Claude to add one.',
+        fields: [Txt('name', 'Brand name', { max: 40, hint: 'Screen readers read this out in place of the logo.' }), Sel('logo', 'Logo file', { options: () => Object.keys(MEDIA).filter(p => /\.svg$/i.test(p)).sort().map(p => [p, fileName(p)]) }),
+          { k: 'size', label: 'Size', type: 'number', lo: 50, hi: 200, hint: '100 is normal. Go up or down a little if a logo looks heavier or lighter than the rest.' }],
+        blank: { name: '', logo: '', size: 100 }, name: it => it.name || 'New logo', sub: it => +it.size !== 100 ? `Size ${it.size}` : '' }) ] }),
     homeRow('design', 'Design row', 'Design', [gallery('picks', 'Featured design', 'Home', { min: 4, max: 12 })]),
     homeRow('photo', 'Photo row', 'Photo', [gallery('picks', 'Featured photos', 'Home', { min: 4, max: 12 })]),
     homeRow('video', 'Video row', 'Video', [G('feature', 'Featured film', { cols: true, fields: [Yt('youtube', 'YouTube video', { hint: 'Paste the link, or just the video ID.' }), Txt('alt', 'Description of the still')] })]),
