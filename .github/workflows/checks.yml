@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build:
     name: Build and content rules
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 has no browser build for Ubuntu 26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
   browser:
     name: Browser checks (${{ matrix.suite }})
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Playwright 1.56 has no browser build for Ubuntu 26.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
