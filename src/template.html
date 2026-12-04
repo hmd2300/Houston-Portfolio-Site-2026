@@ -1417,6 +1417,9 @@ footer:hover .foot-mark{opacity:1}
 .clients-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .clients-rail{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;outline:none}
 .clients-rail::-webkit-scrollbar{display:none}
+/* the reveal stagger gives every child a transition delay, which would hold each
+   position the script writes for 60ms and freeze the strip while it is dragged */
+.clients-rail,.clients-rail *{transition:none!important}
 .clients:has(.clients-rail:focus-visible){outline:2px solid var(--sec);outline-offset:-2px}
 .clients-track{display:flex;width:max-content;list-style:none;font-size:var(--logo-h)}
 .clients-track li{flex:0 0 var(--slot);width:var(--slot);height:var(--rail-h);display:flex;align-items:center;justify-content:center;color:var(--cl-ink)}

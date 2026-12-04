@@ -192,6 +192,22 @@ const PL = SER.url;
     await ctx.close();
   }
   ok(errs.length === 0, 'no script errors: ' + errs.slice(0,3).join(' | '));
+  // ---------- client logo strip: a drag shows on the very next frame ----------
+  { const ctx = await b.newContext({ viewport:{ width:1440, height:900 } }); await wire(ctx, { theme:'dark' });
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.goto('http://localhost:8709/', { waitUntil:'load' }); await p.waitForTimeout(400);
+    const lag = await p.evaluate(async () => {
+      const sec = document.querySelector('.clients'); if (!sec) return 'missing';
+      sec.scrollIntoView({ block:'center' }); await new Promise(r => setTimeout(r, 1200));
+      const rail = sec.querySelector('.clients-rail'), tr = sec.querySelector('.clients-track'), b = rail.getBoundingClientRect(), y = b.top + b.height / 2;
+      const P = (t, x) => rail.dispatchEvent(new PointerEvent(t, { bubbles:true, cancelable:true, pointerId:1, pointerType:'mouse', isPrimary:true, button:0, buttons:t === 'pointerup' ? 0 : 1, clientX:x, clientY:y }));
+      const at = () => new DOMMatrixReadOnly(getComputedStyle(tr).transform).m41, out = [];
+      P('pointerdown', b.left + 600);
+      for (let i = 1; i <= 6; i++){ const a = at(); P('pointermove', b.left + 600 - i * 15); await new Promise(r => requestAnimationFrame(r)); out.push(Math.round(at() - a)); }
+      P('pointerup', b.left + 510); return out; });
+    ok(Array.isArray(lag) && lag.every(d => d === -15), `logo strip follows a drag frame by frame (moved ${JSON.stringify(lag)}, expected -15 each)`);
+    await ctx.close(); }
+
   await b.close(); srv.close();
   console.log(`\n${pass} passed, ${fail} failed`); fails.forEach(f => console.log('  FAIL ' + f));
   process.exit(fail ? 1 : 0);
