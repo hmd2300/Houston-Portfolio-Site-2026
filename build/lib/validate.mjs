@@ -130,6 +130,14 @@ export function validate(c, ROOT) {
   v.films.forEach((f, i) => { const w = `Video > film ${i + 1}`; youtube(w, f.youtube); text(`${w} title`, f.title); roles(`${w} credit`, f.roles);
     if (/["<>]/.test(f.title || '')) err(`${w} title`, 'cannot contain straight double quotes or angle brackets. Curly quotes are fine.');
     if (seenFilm.has(f.youtube)) err(w, 'is in the grid twice.'); seenFilm.add(f.youtube); if (f.thumb) image(`${w} custom thumbnail`, f.thumb); });
+  const cid = new Set();
+  (v.campaigns || []).forEach((k, i) => { const w = `Video > campaign ${i + 1}`; text(`${w} brand`, k.brand); text(`${w} title`, k.title); text(`${w} write-up`, k.blurb); roles(`${w} credit`, k.roles);
+    if (/["<>]/.test((k.brand || '') + (k.title || ''))) err(w, 'brand and title cannot contain straight double quotes or angle brackets.');
+    if (!/^[a-z][\w-]*$/.test(k.id || '') || cid.has(k.id)) err(w, 'needs its own lowercase id.'); cid.add(k.id);
+    if (!Array.isArray(k.cuts) || k.cuts.length < 1) return err(`${w} cuts`, 'needs at least one cut.');
+    k.cuts.forEach((cut, j) => { const cw = `${w}, cut ${j + 1}`; text(`${cw} name`, cut.name); if (/["<>]/.test(cut.name || '')) err(`${cw} name`, 'cannot contain straight double quotes or angle brackets.');
+      youtube(`${cw} 16:9 video`, cut.wide); youtube(`${cw} 9:16 video`, cut.tall); }); });
+  if ((v.campaigns || []).length) text('Video > campaign heading', v.campaignsHeading);
   text('Video > films heading', v.filmsHeading); text('Video > series heading', v.seriesHeading);
   const sid = new Set();
   v.series.forEach((s, i) => { const w = `Video > series ${i + 1}`; text(`${w} title`, s.title); text(`${w} blurb`, s.blurb); text(`${w} brand`, s.brand); roles(`${w} credit`, s.roles);

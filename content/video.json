@@ -32,6 +32,50 @@
       ]
     }
   ],
+  "campaignsHeading": "Campaign",
+  "campaignsNote": "Spots / cuts / role",
+  "campaigns": [
+    {
+      "id": "fio",
+      "brand": "Fio",
+      "title": "For Every Moment",
+      "blurb": "Four spots and a mashup for Fio's For Every Moment campaign, shot over one weekend on a single FX6 with vintage Takumar glass and practical lighting. Every spot was framed wide enough to deliver DCI 16:9 for web and a native 9:16 cut for social from the same takes.",
+      "roles": [
+        "Director",
+        "Producer",
+        "Lighting Design",
+        "Editor",
+        "Sound Design"
+      ],
+      "cuts": [
+        {
+          "name": "Mashup",
+          "wide": "BZMTpueVoqQ",
+          "tall": "tpk5Br07BoA"
+        },
+        {
+          "name": "Nurture",
+          "wide": "y5cZmU-3OF0",
+          "tall": "e-RtapJ1TkE"
+        },
+        {
+          "name": "Gather",
+          "wide": "SLCSWGaCtuU",
+          "tall": "20LQfYy3n_o"
+        },
+        {
+          "name": "Focus",
+          "wide": "0q_dnWv5xtc",
+          "tall": "YnePTvqmaQw"
+        },
+        {
+          "name": "Mornings",
+          "wide": "lsYo72yXTO4",
+          "tall": "mn0REmvXU1o"
+        }
+      ]
+    }
+  ],
   "filmsHeading": "Selected films",
   "filmsNote": "Title / role / scope",
   "films": [

@@ -1015,6 +1015,51 @@ footer:hover .foot-mark{opacity:1}
 }
 .sub-head h2{font-family:var(--font-display);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(22px,3vw,34px);letter-spacing:-.015em}
 
+/* ---------- campaign cut switcher ----------
+   One player for a campaign delivered in two shapes. The stage keeps the
+   height of the 16:9 frame; the 9:16 cut narrows to the same height, so the
+   switch reads as the frame turning on its side rather than the page jumping.
+   On phones the tall frame grows instead, because a narrow strip is useless. */
+.cuts{display:grid;gap:clamp(22px,3vw,36px);align-items:start}
+@media (min-width:1000px){.cuts{grid-template-columns:minmax(0,1fr) minmax(280px,340px)}}
+.cuts-stage{container-type:inline-size;display:flex;justify-content:center}
+.cuts-frame{
+  position:relative;z-index:63;overflow:hidden;border-radius:8px;background:var(--bg-2);
+  width:100cqw;height:56.25cqw;
+  transition:width .7s var(--ease-out),height .7s var(--ease-out),border-radius .7s var(--ease-out);
+}
+.cuts[data-ratio="tall"] .cuts-frame{width:31.64cqw;border-radius:14px}
+@media (max-width:759px){.cuts[data-ratio="tall"] .cuts-frame{width:72cqw;height:128cqw}}
+.cuts-frame img,.cuts-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.cuts-frame iframe{z-index:4}
+.cuts-play{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(6,7,13,.24);border:0;cursor:pointer;transition:background .3s ease}
+.cuts-play:hover,.cuts-play:focus-visible{background:rgba(6,7,13,.1)}
+.cuts-play .vring{width:clamp(58px,7vw,88px);height:clamp(58px,7vw,88px);border-radius:50%;background:var(--sec,var(--blue));color:var(--sec-ink,var(--snow));display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease-out)}
+.cuts-play:hover .vring{transform:scale(1.1)}
+.cuts-play .vring svg{width:30%;height:30%;margin-left:5%}
+.cuts-side{display:flex;flex-direction:column;gap:16px}
+.cuts-kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.cuts-title{font-family:var(--font-display);font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(22px,2.4vw,32px);line-height:1;letter-spacing:-.012em}
+.cuts-blurb{color:var(--ink-dim);font-size:15px;line-height:1.55}
+.cuts-ratio{display:inline-flex;align-self:flex-start;padding:4px;border:1px solid var(--line);border-radius:40px}
+.cuts-ratio button,.cuts-list button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cuts-ratio button{min-width:72px;min-height:44px;padding:0 18px;border-radius:40px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--ink-dim);transition:background .3s ease,color .3s ease}
+.cuts-ratio button[aria-pressed="true"]{background:var(--sec,var(--blue));color:var(--sec-ink,var(--snow))}
+.cuts-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cuts-list li{border-bottom:1px solid var(--line)}
+.cuts-list button{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:8px 2px;text-align:left;
+  font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:-.005em;color:var(--ink-dim);transition:color .25s ease}
+.cuts-list button .mono{font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.08em}
+.cuts-list button:hover,.cuts-list button:focus-visible{color:var(--chart-tx)}
+.cuts-list button[aria-current="true"]{color:var(--chart-tx)}
+.cuts-list button[aria-current="true"]::after{content:"";margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--sec,var(--blue))}
+.cuts-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--chart-tx);text-decoration:none}
+.cuts-link:hover,.cuts-link:focus-visible{color:var(--blue-hv)}
+.cuts-link svg{width:13px;height:13px}
+.cuts .roles{display:flex;flex-wrap:wrap;gap:6px}
+.cuts .role{padding:5px 10px;border:1px solid var(--line);border-radius:30px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+@media (prefers-reduced-motion:reduce){.cuts-frame{transition:none}}
+
 /* ---------- series stack ----------
    A whole playlist in the footprint of one film card. The deck is four real
    thumbnails from the series, dealt out behind the front card, so "this is
@@ -1870,6 +1915,7 @@ body.locked{overflow:auto}
   </header>
   <section class="section" data-c="blue">
 {{video.featured}}
+{{video.campaigns}}
 
     <div class="sub-head reveal">
       <h2>{{video.filmsHeading}}</h2><span class="mono" style="color:var(--ink-dim)">{{video.filmsNote}}</span>
@@ -3021,6 +3067,49 @@ loopCards.forEach(t => {
 });
 }
 wireFilmLoops();   /* runs now if the page was pre-rendered, otherwise after build */
+/* ---------- campaign cut switcher ----------
+   Plays one cut at a time, with sound, on a click. Switching between 16:9
+   and 9:16 keeps the moment in the edit: the player reports its time through
+   the standard embed messages, so no extra script is loaded. */
+(function wireCuts(){
+  const YT_ORIGIN = 'https://www.youtube-nocookie.com';
+  document.querySelectorAll('[data-cuts]').forEach(box => {
+    const frame = box.querySelector('[data-cuts-frame]'), link = box.querySelector('[data-cuts-link]');
+    const picks = [...box.querySelectorAll('[data-cuts-pick]')], ratios = [...box.querySelectorAll('[data-cuts-ratio]')];
+    let cur = picks[0], ratio = 'wide', t = 0, frameEl = null;
+    const id = () => cur.dataset[ratio];
+    const still = () => ratio === 'wide' ? [`https://i.ytimg.com/vi/${id()}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${id()}/hqdefault.jpg`]
+                                       : [`https://i.ytimg.com/vi/${id()}/oardefault.jpg`, `https://i.ytimg.com/vi/${id()}/hqdefault.jpg`];
+    const label = () => `${cur.dataset.name}, ${ratio === 'wide' ? '16:9' : '9:16'}`;
+    function sync(){
+      box.dataset.ratio = ratio;
+      ratios.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cutsRatio === ratio)));
+      picks.forEach(b => b === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      link.href = ratio === 'wide' ? `https://www.youtube.com/watch?v=${id()}` : `https://www.youtube.com/shorts/${id()}`;
+      const img = frame.querySelector('img'), btn = frame.querySelector('[data-cuts-play]');
+      if (img){ const [a, b] = still(); img.onerror = () => { img.onerror = null; img.src = b; }; img.src = a; img.alt = `${box.getAttribute('aria-label')}, ${label()}, still frame`; }
+      if (btn) btn.setAttribute('aria-label', `Play ${label()}`);
+    }
+    function play(){
+      if (frameEl) frameEl.remove();
+      const f = document.createElement('iframe');
+      f.src = `${YT_ORIGIN}/embed/${id()}?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1&start=${Math.floor(t)}&origin=${encodeURIComponent(location.origin)}`;
+      f.title = label();
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('frameborder', '0');
+      f.addEventListener('load', () => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YT_ORIGIN));
+      frame.appendChild(f); frameEl = f;
+      frame.querySelectorAll('[data-cuts-play]').forEach(n => n.hidden = true);
+    }
+    addEventListener('message', e => {
+      if (e.origin !== YT_ORIGIN || !frameEl || e.source !== frameEl.contentWindow) return;
+      try { const d = JSON.parse(e.data); if (d && d.info && typeof d.info.currentTime === 'number') t = d.info.currentTime; } catch (_) {}
+    });
+    frame.querySelector('[data-cuts-play]').addEventListener('click', () => { t = 0; play(); });
+    picks.forEach(b => b.addEventListener('click', () => { if (b === cur) return; cur = b; t = 0; sync(); if (frameEl) play(); }));
+    ratios.forEach(b => b.addEventListener('click', () => { if (b.dataset.cutsRatio === ratio) return; ratio = b.dataset.cutsRatio; sync(); if (frameEl) play(); }));
+  });
+})();
 /* click to play, with sound, on the video page and inside case studies */
 document.addEventListener('click', e => {
   const fig = e.target.closest('.cs-video[data-csvid]');
