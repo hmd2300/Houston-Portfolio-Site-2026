@@ -170,6 +170,7 @@ export function validate(c, ROOT) {
           else if (!has(it.src)) err(cw, `file not found: ${it.src}`);
           else { const mb = fs.statSync(path.join(ROOT, it.src)).size / 1048576; if (mb > 8) err(cw, `is ${mb.toFixed(1)} MB. Keep loops under 8 MB so the page stays fast.`); }
           image(`${cw} poster`, it.poster, { variants: [] }); alt(`${cw} description`, it.alt); if (b.items.length > 1) text(`${cw} label`, it.label); });
+        (b.side || []).forEach(([src, a], k) => { image(`${bw}, side image ${k + 1}`, src, { variants: ['VIEW'] }); alt(`${bw}, side image ${k + 1} description`, a); });
       }
       if (b.t === 'duo') (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: ['VIEW'] }));
       if (b.t === 'compare') (b.pairs || []).forEach((p, k) => { image(`${bw}, pair ${k + 1} first image`, p.a, { variants: ['VIEW'] }); image(`${bw}, pair ${k + 1} second image`, p.b, { variants: ['VIEW'] }); });

@@ -1414,6 +1414,13 @@ footer:hover .foot-mark{opacity:1}
   font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);transition:background .3s ease,color .3s ease}
 .cs-loop-tabs button[aria-pressed="true"]{background:var(--sec,var(--chart));color:var(--sec-ink,var(--black))}
 .cs-loop .cap{margin-top:12px}
+/* a phone clip beside portrait stills, matched to the screen's height */
+.cs-loop-row{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:9fr 12fr 12fr;align-items:start;margin:clamp(24px,4vw,48px) 0}
+.cs-loop-row .cs-loop{margin:0;max-width:none}
+.cs-loop-row .cs-loop.phone .cs-loop-screen{border-width:6px;border-radius:22px}
+.cs-loop-side{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.cs-loop-side img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:759px){.cs-loop-row{grid-template-columns:1fr 1fr}.cs-loop-row .cs-loop{grid-column:1/-1;max-width:min(320px,100%);margin:0 auto}}
 /* ---------- about portrait ---------- */
 .about-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,48px);align-items:start}
 .about-grid .about-copy{max-width:880px}
@@ -1935,8 +1942,8 @@ body.locked{overflow:auto}
     <p class="page-lede">{{page.video.lede}}</p>
   </header>
   <section class="section" data-c="blue">
-{{video.featured}}
 {{video.campaigns}}
+{{video.featured}}
 
     <div class="sub-head reveal">
       <h2>{{video.filmsHeading}}</h2><span class="mono" style="color:var(--ink-dim)">{{video.filmsNote}}</span>
@@ -2322,12 +2329,13 @@ function buildStudy(key){
     } else if (b.t === 'loop'){
       /* a silent loop at its true shape, self-hosted: for pieces made for
          screens YouTube cannot frame, like a 3:1 shelf display */
-      out += (b.h ? `<h3 class="cs-sub">${esc(b.h)}</h3>` : '') +
+      out += (b.h ? `<h3 class="cs-sub">${esc(b.h)}</h3>` : '') + (b.side ? `<div class="cs-loop-row">` : '') +
         `<figure class="cs-loop${b.frame ? ' ' + b.frame : ''}" data-loop="" style="--ar:${b.ratio}">` +
         `<div class="cs-loop-screen"><video muted="" loop="" playsinline="" preload="metadata" poster="${b.items[0].poster}" src="${b.items[0].src}" aria-label="${esc(b.items[0].alt)}"></video></div>` +
         (b.items.length > 1 ? `<div class="cs-loop-tabs" role="group" aria-label="${esc(b.tabs || 'Choose a version')}">` +
           b.items.map((it, i) => `<button type="button" data-src="${it.src}" data-poster="${it.poster}" data-alt="${esc(it.alt)}" aria-pressed="${i === 0}">${esc(it.label)}</button>`).join('') + `</div>` : '') +
-        (b.cap ? `<figcaption class="cap">${esc(b.cap)}</figcaption>` : '') + `</figure>`;
+        (b.cap ? `<figcaption class="cap">${esc(b.cap)}</figcaption>` : '') + `</figure>` +
+        (b.side ? b.side.map(([src, a]) => `<figure class="cs-loop-side"><img loading="lazy" decoding="async" src="${VIEW(src)}" onerror="${FALLBACK(src)}" alt="${esc(a)}"></figure>`).join('') + `</div>` : '');
     } else if (b.t === 'note'){
       out += `<div class="cs-note">${esc(b.p)}</div>`;
     }

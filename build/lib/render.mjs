@@ -78,7 +78,7 @@ export const pageGrid = (id, c, r) => grid(`grid-${id} mosaic`, c[id].items, c, 
 
 /* ---------- video ---------- */
 export const video = {
-  featured: c => `    <div class="film-pair">\n` + c.video.featured.map(f => `      <div class="film-feat">
+  featured: c => !(c.video.featured || []).length ? '' : `    <div class="film-pair">\n` + c.video.featured.map(f => `      <div class="film-feat">
         <figure class="tile video-wrap reveal" data-yt="${f.youtube}">
           ${f.flag ? `<span class="flag">${esc(f.flag)}</span>` : ''}
           <img loading="lazy" decoding="async" src="${YT_THUMB(f.youtube)}" onerror="this.onerror=null;this.src='${YT_FALLBACK(f.youtube)}'" alt="${attr(f.alt)}" width="1280" height="720">
