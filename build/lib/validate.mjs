@@ -7,7 +7,7 @@ import { THUMB, VIEW } from './html.mjs';
 
 import { CORE_PAGES, SECTIONS, LINKS } from './content.mjs';
 const RESERVED = ['/contact/', '/faq/', '/about/', '/privacy/', '/accessibility/', '/brand-standards/', '/assets/', '/ebay/', '/admin/'];
-const BLOCKS = ['sec', 'owned', 'stats', 'video', 'videos', 'bleed', 'people', 'reel', 'gallery', 'note', 'compare', 'duo', 'duocard', 'credits', 'boards', 'steps'];
+const BLOCKS = ['sec', 'owned', 'stats', 'video', 'videos', 'bleed', 'people', 'reel', 'gallery', 'note', 'compare', 'duo', 'duocard', 'credits', 'boards', 'steps', 'loop'];
 const YT = /^[A-Za-z0-9_-]{11}$/;
 const DASH = String.fromCharCode(0x2014);
 
@@ -130,6 +130,14 @@ export function validate(c, ROOT) {
   v.films.forEach((f, i) => { const w = `Video > film ${i + 1}`; youtube(w, f.youtube); text(`${w} title`, f.title); roles(`${w} credit`, f.roles);
     if (/["<>]/.test(f.title || '')) err(`${w} title`, 'cannot contain straight double quotes or angle brackets. Curly quotes are fine.');
     if (seenFilm.has(f.youtube)) err(w, 'is in the grid twice.'); seenFilm.add(f.youtube); if (f.thumb) image(`${w} custom thumbnail`, f.thumb); });
+  const cid = new Set();
+  (v.campaigns || []).forEach((k, i) => { const w = `Video > campaign ${i + 1}`; text(`${w} brand`, k.brand); text(`${w} title`, k.title); text(`${w} write-up`, k.blurb); roles(`${w} credit`, k.roles);
+    if (/["<>]/.test((k.brand || '') + (k.title || ''))) err(w, 'brand and title cannot contain straight double quotes or angle brackets.');
+    if (!/^[a-z][\w-]*$/.test(k.id || '') || cid.has(k.id)) err(w, 'needs its own lowercase id.'); cid.add(k.id);
+    if (!Array.isArray(k.cuts) || k.cuts.length < 1) return err(`${w} cuts`, 'needs at least one cut.');
+    k.cuts.forEach((cut, j) => { const cw = `${w}, cut ${j + 1}`; text(`${cw} name`, cut.name); if (/["<>]/.test(cut.name || '')) err(`${cw} name`, 'cannot contain straight double quotes or angle brackets.');
+      youtube(`${cw} 16:9 video`, cut.wide); youtube(`${cw} 9:16 video`, cut.tall); }); });
+  if ((v.campaigns || []).length) text('Video > campaign heading', v.campaignsHeading);
   text('Video > films heading', v.filmsHeading); text('Video > series heading', v.seriesHeading);
   const sid = new Set();
   v.series.forEach((s, i) => { const w = `Video > series ${i + 1}`; text(`${w} title`, s.title); text(`${w} blurb`, s.blurb); text(`${w} brand`, s.brand); roles(`${w} credit`, s.roles);
@@ -153,6 +161,17 @@ export function validate(c, ROOT) {
       if (b.yt) youtube(bw, b.yt);
       if (b.t === 'bleed') image(bw, b.img, { variants: ['VIEW'] });
       if (['reel', 'boards', 'gallery'].includes(b.t)) (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: b.t === 'gallery' ? ['THUMBS'] : ['VIEW'] }));
+      if (b.t === 'loop'){
+        if (!/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(b.ratio || '')) err(bw, 'ratio should look like 3/1 or 16/9.');
+        if (b.frame && !['fixture', 'phone'].includes(b.frame)) err(bw, 'frame can only be "fixture" or "phone".');
+        if (!Array.isArray(b.items) || !b.items.length) err(bw, 'needs at least one clip.');
+        (b.items || []).forEach((it, k) => { const cw = `${bw}, clip ${k + 1}`;
+          if (!/^\/ASSETS\/VIDEO\/[\w.\/-]+\.mp4$/.test(it.src || '')) err(cw, 'should be an .mp4 in ASSETS/VIDEO, with no spaces in its name.');
+          else if (!has(it.src)) err(cw, `file not found: ${it.src}`);
+          else { const mb = fs.statSync(path.join(ROOT, it.src)).size / 1048576; if (mb > 8) err(cw, `is ${mb.toFixed(1)} MB. Keep loops under 8 MB so the page stays fast.`); }
+          image(`${cw} poster`, it.poster, { variants: [] }); alt(`${cw} description`, it.alt); if (b.items.length > 1) text(`${cw} label`, it.label); });
+        (b.side || []).forEach(([src, a], k) => { image(`${bw}, side image ${k + 1}`, src, { variants: ['VIEW'] }); alt(`${bw}, side image ${k + 1} description`, a); });
+      }
       if (b.t === 'duo') (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: ['VIEW'] }));
       if (b.t === 'compare') (b.pairs || []).forEach((p, k) => { image(`${bw}, pair ${k + 1} first image`, p.a, { variants: ['VIEW'] }); image(`${bw}, pair ${k + 1} second image`, p.b, { variants: ['VIEW'] }); });
       if (b.t === 'people') (b.items || []).forEach((it, k) => image(`${bw}, person ${k + 1}`, it[4]));

@@ -126,7 +126,7 @@ const PL = SER.url;
     const ctx = await b.newContext({ viewport:{ width:w, height:h } }); await wire(ctx, { theme });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
     await p.goto('http://localhost:8709/video/', { waitUntil:'load' }); await p.waitForTimeout(500);
-    const top = await p.evaluate(() => { const v = document.getElementById('view-video'); const s = document.querySelector('#view-video .series'); return { first: v.querySelector('.video-wrap').getBoundingClientRect().top + scrollY, grid: document.getElementById('filmGrid').getBoundingClientRect().bottom + scrollY, ser: s.getBoundingClientRect().top + scrollY }; });
+    const top = await p.evaluate(() => { const v = document.getElementById('view-video'); const s = document.querySelector('#view-video .series'); return { first: v.querySelector('.video-wrap, .cuts').getBoundingClientRect().top + scrollY, grid: document.getElementById('filmGrid').getBoundingClientRect().bottom + scrollY, ser: s.getBoundingClientRect().top + scrollY }; });
     ok(top.ser > top.grid && top.grid > top.first, `${theme} ${w} series sits below the hero film and the film grid`);
     await p.evaluate(() => document.querySelector('#view-video .series').scrollIntoView({ block:'center' })); await p.waitForTimeout(1300);
     const m = await p.evaluate(() => {

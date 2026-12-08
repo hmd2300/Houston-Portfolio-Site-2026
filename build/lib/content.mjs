@@ -43,6 +43,7 @@ export function loadContent(ROOT) {
   const yt = o => { if (o && 'youtube' in o) o.youtube = youtubeId(o.youtube); };
   (c.video.featured || []).forEach(yt); (c.video.films || []).forEach(yt); yt(c.home.video && c.home.video.feature);
   (c.video.series || []).forEach(s => { s.thumbs = (s.thumbs || []).map(youtubeId); });
+  (c.video.campaigns || []).forEach(k => (k.cuts || []).forEach(cut => { cut.wide = youtubeId(cut.wide); cut.tall = youtubeId(cut.tall); }));
   c.site.latestFilm = youtubeId(c.site.latestFilm);
   c.studies = json('content/case-studies.json').order.map(slug => json(`content/studies/${slug}.json`));
   c.page = id => {

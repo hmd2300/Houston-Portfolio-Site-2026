@@ -13,7 +13,7 @@ const CSS = `
 @font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(https://fonts.gstatic.com/l/inst) format('woff2')}
 @font-face{font-family:'Space Mono';font-weight:400;src:url(https://fonts.gstatic.com/l/m4) format('woff2')}
 @font-face{font-family:'Space Mono';font-weight:700;src:url(https://fonts.gstatic.com/l/m7) format('woff2')}`;
-const MIME = { '.html':'text/html', '.svg':'image/svg+xml', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.js':'text/javascript', '.css':'text/css', '.xml':'text/xml', '.txt':'text/plain' };
+const MIME = { '.html':'text/html', '.svg':'image/svg+xml', '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.js':'text/javascript', '.css':'text/css', '.xml':'text/xml', '.txt':'text/plain', '.mp4':'video/mp4' };
 function serve(root, port){
   return new Promise(res => {
     const s = http.createServer((q, r) => {

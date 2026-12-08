@@ -78,7 +78,7 @@ export const pageGrid = (id, c, r) => grid(`grid-${id} mosaic`, c[id].items, c, 
 
 /* ---------- video ---------- */
 export const video = {
-  featured: c => `    <div class="film-pair">\n` + c.video.featured.map(f => `      <div class="film-feat">
+  featured: c => !(c.video.featured || []).length ? '' : `    <div class="film-pair">\n` + c.video.featured.map(f => `      <div class="film-feat">
         <figure class="tile video-wrap reveal" data-yt="${f.youtube}">
           ${f.flag ? `<span class="flag">${esc(f.flag)}</span>` : ''}
           <img loading="lazy" decoding="async" src="${YT_THUMB(f.youtube)}" onerror="this.onerror=null;this.src='${YT_FALLBACK(f.youtube)}'" alt="${attr(f.alt)}" width="1280" height="720">
@@ -91,6 +91,35 @@ export const video = {
           ${roles(f.roles)}
         </div>
       </div>`).join('\n') + `\n    </div>`,
+  /* A campaign shot for more than one screen: one player, a tab per spot, and
+     a 16:9 / 9:16 switch, so both deliveries show without ten cards. The page
+     script swaps the player in place; without it, the link still opens the cut. */
+  campaigns: c => (c.video.campaigns || []).map((k, n) => {
+    const first = k.cuts[0], ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+    return `    <div class="sub-head reveal">
+      <h2>${esc(n === 0 ? c.video.campaignsHeading : k.heading || '')}</h2><span class="mono" style="color:var(--ink-dim)">${esc(c.video.campaignsNote)}</span>
+    </div>
+    <section class="cuts reveal" data-cuts="${attr(k.id)}" data-ratio="wide" aria-label="${attr(k.brand)}, ${attr(k.title)}">
+      <div class="cuts-stage">
+        <figure class="cuts-frame" data-cuts-frame data-wide="${first.wide}" data-tall="${first.tall}">
+          <img loading="lazy" decoding="async" src="${YT_THUMB(first.wide)}" onerror="this.onerror=null;this.src='${YT_FALLBACK(first.wide)}'" alt="${attr(k.brand)}, ${attr(k.title)}, ${attr(first.name)}, 16:9, still frame" width="1280" height="720">
+          <button class="cuts-play" type="button" data-cuts-play aria-label="Play ${attr(first.name)}, 16:9"><span class="vring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </figure>
+      </div>
+      <div class="cuts-side">
+        <span class="cuts-kicker mono">${esc(k.brand)} · Campaign</span>
+        <h3 class="cuts-title">${esc(k.title)}</h3>
+        <p class="cuts-blurb">${esc(k.blurb)}</p>
+        <div class="cuts-ratio" role="group" aria-label="Aspect ratio">
+          <button type="button" data-cuts-ratio="wide" aria-pressed="true">16:9</button><button type="button" data-cuts-ratio="tall" aria-pressed="false">9:16</button>
+        </div>
+        <ol class="cuts-list">` + k.cuts.map((cut, i) =>
+          `<li><button type="button" data-cuts-pick="${i}" data-wide="${cut.wide}" data-tall="${cut.tall}" data-name="${attr(cut.name)}"${i === 0 ? ' aria-current="true"' : ''}><span class="mono">${String(i).padStart(2, '0')}</span>${esc(cut.name)}</button></li>`).join('') + `</ol>
+        <a class="cuts-link mono" data-cuts-link href="${YT_WATCH(first.wide)}" target="_blank" rel="noopener">Open on YouTube ${ARROW}</a>
+        ${roles(k.roles)}
+      </div>
+    </section>`;
+  }).join('\n'),
   films: (c, r) => {
     if (r.view !== 'video') return `    <div class="vgrid" id="filmGrid"></div>`;
     return `    <div class="vgrid" id="filmGrid">` + bakeDims(c.video.films.map(f => {

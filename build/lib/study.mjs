@@ -130,6 +130,16 @@ export function studyBody(s, c) {
         `<div class="credit-col"><h4>Owned</h4><ul>${b.owned.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>` +
         `<div class="credit-col collab"><h4>${esc(b.collabTitle||'Collaborative')}</h4><ul>${b.collab.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>` +
         `</div>`;
+    } else if (b.t === 'loop'){
+      /* a silent loop at its true shape, self-hosted: for pieces made for
+         screens YouTube cannot frame, like a 3:1 shelf display */
+      out += (b.h ? `<h3 class="cs-sub">${esc(b.h)}</h3>` : '') + (b.side ? `<div class="cs-loop-row">` : '') +
+        `<figure class="cs-loop${b.frame ? ' ' + b.frame : ''}" data-loop="" style="--ar:${b.ratio}">` +
+        `<div class="cs-loop-screen"><video muted="" loop="" playsinline="" preload="metadata" poster="${b.items[0].poster}" src="${b.items[0].src}" aria-label="${esc(b.items[0].alt)}"></video></div>` +
+        (b.items.length > 1 ? `<div class="cs-loop-tabs" role="group" aria-label="${esc(b.tabs || 'Choose a version')}">` +
+          b.items.map((it, i) => `<button type="button" data-src="${it.src}" data-poster="${it.poster}" data-alt="${esc(it.alt)}" aria-pressed="${i === 0}">${esc(it.label)}</button>`).join('') + `</div>` : '') +
+        (b.cap ? `<figcaption class="cap">${esc(b.cap)}</figcaption>` : '') + `</figure>` +
+        (b.side ? b.side.map(([src, a]) => `<figure class="cs-loop-side"><img loading="lazy" decoding="async" src="${VIEW(src)}" onerror="${FALLBACK(src)}" alt="${esc(a)}"></figure>`).join('') + `</div>` : '');
     } else if (b.t === 'note'){
       out += `<div class="cs-note">${esc(b.p)}</div>`;
     }
