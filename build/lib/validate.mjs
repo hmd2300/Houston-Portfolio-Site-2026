@@ -163,7 +163,7 @@ export function validate(c, ROOT) {
       if (['reel', 'boards', 'gallery'].includes(b.t)) (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: b.t === 'gallery' ? ['THUMBS'] : ['VIEW'] }));
       if (b.t === 'loop'){
         if (!/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(b.ratio || '')) err(bw, 'ratio should look like 3/1 or 16/9.');
-        if (b.frame && b.frame !== 'fixture') err(bw, 'frame can only be "fixture".');
+        if (b.frame && !['fixture', 'phone'].includes(b.frame)) err(bw, 'frame can only be "fixture" or "phone".');
         if (!Array.isArray(b.items) || !b.items.length) err(bw, 'needs at least one clip.');
         (b.items || []).forEach((it, k) => { const cw = `${bw}, clip ${k + 1}`;
           if (!/^\/ASSETS\/VIDEO\/[\w.\/-]+\.mp4$/.test(it.src || '')) err(cw, 'should be an .mp4 in ASSETS/VIDEO, with no spaces in its name.');

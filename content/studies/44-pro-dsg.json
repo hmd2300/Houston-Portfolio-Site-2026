@@ -1,0 +1,350 @@
+{
+  "id": "cs-44pro",
+  "path": "/case-studies/44-pro-dsg/",
+  "seoTitle": "44 Pro x Dick's House of Sport In-Store Display | Houston Dragna",
+  "seoDescription": "A rush in-store campaign for 44 Pro's retail debut: storyboards, an LED wall shoot, and two 3:1 loops for the Lift and Learn screens at Dick's House of Sport.",
+  "shortDescription": "Two 3:1 shelf-screen loops for 44 Pro's retail debut at Dick's House of Sport, storyboarded, shot, and finished in 23 days.",
+  "lastmod": "2026-12-08",
+  "priority": "0.7",
+  "datePublished": "2026-12-01",
+  "about": "Retail display and in-store video creative",
+  "card": {
+    "image": "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Attract social comp.webp",
+    "title": "44 Pro · Dick's House of Sport",
+    "line": "A shelf screen built to win the glove wall."
+  },
+  "accent": "fuch",
+  "kicker": "44 Pro · In-Store Display · Case Study",
+  "title": "44 Pro<br>Lift and Learn",
+  "hero": "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Lift and Learn in store House of Sport 1.webp",
+  "heroAlt": "The 44 Pro Lift and Learn screen live on the glove wall at Dick's House of Sport, mallard footage beside two Elite gloves",
+  "lockups": [
+    [
+      "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro Logo White EAEAEA.webp",
+      "44 Pro"
+    ]
+  ],
+  "tagline": "Pick one up and feel Elite. Two shelf-screen loops for 44 Pro's first premium fixture at Dick's House of Sport, from rush brief to live in store.",
+  "facts": [
+    [
+      "Role",
+      "Creative Director · Director · Motion"
+    ],
+    [
+      "Scope",
+      "Storyboards · LED Shoot · Motion · Edit"
+    ],
+    [
+      "Screen",
+      "1200 x 400 · Lift and Learn fixture"
+    ],
+    [
+      "Date",
+      "December 2026"
+    ]
+  ],
+  "blocks": [
+    {
+      "t": "sec",
+      "id": "brief",
+      "n": "01",
+      "kicker": "The Brief",
+      "h": "Make the shelf the<br>loudest thing on<br>the glove wall.",
+      "p": [
+        "44 Pro built its name on custom gloves sold direct. Moving into traditional retail, it landed two Elite gloves in Dick's Sporting Goods' Lift and Learn fixtures at House of Sport: a shelf screen where an RFID tag in each glove triggers a product video the moment a shopper picks it up.",
+        "The brief was simple and the clock was short. The big glove brands play these screens safe. 44 Pro wanted something that stopped people in the aisle, cut for an odd 3:1 screen that sits right beside the product."
+      ]
+    },
+    {
+      "t": "loop",
+      "frame": "fixture",
+      "ratio": "3/1",
+      "tabs": "Choose a loop",
+      "cap": "The two loops at the screen's true 3:1 shape. Attract runs until a glove is lifted, then Learn takes over.",
+      "items": [
+        {
+          "label": "Attract",
+          "src": "/ASSETS/VIDEO/44-pro-dsg/attract-loop.mp4",
+          "poster": "/ASSETS/VIDEO/44-pro-dsg/attract-loop-poster.webp",
+          "alt": "Attract loop: the 44 Pro shield glitches in while halos light the two gloves on the shelf"
+        },
+        {
+          "label": "Learn",
+          "src": "/ASSETS/VIDEO/44-pro-dsg/learn-loop.mp4",
+          "poster": "/ASSETS/VIDEO/44-pro-dsg/learn-loop-poster.webp",
+          "alt": "Learn loop: feature titles for premium Japanese kip leather, comfort fit and craftsmanship beside the lifted glove"
+        }
+      ]
+    },
+    {
+      "t": "stats",
+      "h": "",
+      "items": [
+        [
+          "23",
+          "days from brief to final delivery"
+        ],
+        [
+          "3:1",
+          "shelf screen, designed to the pixel"
+        ],
+        [
+          "2",
+          "loops: Attract and Learn"
+        ],
+        [
+          "1",
+          "day on the LED volume wall"
+        ]
+      ]
+    },
+    {
+      "t": "owned",
+      "h": "What I owned",
+      "cards": [
+        [
+          "Concept &",
+          "Boards",
+          "Treatment and shot-by-shot storyboards for both loops, built around where the real gloves sit on the screen."
+        ],
+        [
+          "LED Wall",
+          "Shoot",
+          "Booked and ran the LED volume day: glove macros, the craftsman table, and plates lit by the wall itself."
+        ],
+        [
+          "Motion",
+          "Design",
+          "Glove halos, the tiled 44 PRO field, chrome type, prism streaks, and the shield build."
+        ],
+        [
+          "Edit &",
+          "Finish",
+          "Edit, grade, and delivery: ProRes masters plus screen-ready 1200 x 400 files."
+        ],
+        [
+          "Logo",
+          "Loop",
+          "A 15 second plate logo loop, later recut for 44pro.com in 16:9 and 9:16."
+        ],
+        [
+          "Social",
+          "Stills",
+          "Comps and stills pulled from the loops for 44 Pro's own channels."
+        ]
+      ]
+    },
+    {
+      "t": "sec",
+      "id": "boards",
+      "n": "02",
+      "kicker": "Storyboards",
+      "h": "Every second<br>drawn first.",
+      "p": [
+        "The gloves never leave the left side of the screen, so every frame was designed around them. Halos point at the glove the footage is talking about, Duck Hunt in orange and green, USA in red, white and blue. The right two thirds carry the imagery.",
+        "Attract is silent and imagery first, a 60 second loop with no hard start. Learn is the payoff: a hard hit on pickup, then three product features in about 40 seconds."
+      ]
+    },
+    {
+      "t": "boards",
+      "h": "",
+      "items": [
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Attract loop storyboard.webp",
+          "Attract loop storyboard, six beats from Ignite to Reset"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Learn loop storyboard.webp",
+          "Learn loop storyboard, eight beats from Payoff to Hero and loop"
+        ]
+      ]
+    },
+    {
+      "t": "sec",
+      "id": "shoot",
+      "n": "03",
+      "kicker": "The Shoot",
+      "h": "Glove macros on<br>an LED wall.",
+      "p": [
+        "One day on the LED volume wall at LSU's digital arts facility. The wall played the same marsh, mountain and ballpark plates used in the edit, so the light on the leather matched the world behind it.",
+        "Gloves went on rod mounts for programmed orbits across the stitching and embroidery, and a reclaimed-wood craftsman table carried the tools, patterns and offcuts for the workshop beat."
+      ]
+    },
+    {
+      "t": "gallery",
+      "h": "",
+      "items": [
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG LED wall shoot BTS 1.webp",
+          "Lighting the glove rig in front of the LED wall"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG craftsman table LED wall set.webp",
+          "The craftsman table set in front of the LED wall"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG craftsman table overhead.webp",
+          "Overhead of the craftsman table with patterns, tools and the USA glove"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG LED wall shoot BTS 2.webp",
+          "LED wall shoot, behind the scenes"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG LED wall shoot BTS 3.webp",
+          "LED wall shoot, behind the scenes"
+        ]
+      ]
+    },
+    {
+      "t": "sec",
+      "id": "screen",
+      "n": "04",
+      "kicker": "The Screen",
+      "h": "Two loops,<br>one trigger.",
+      "p": [
+        "Attract pulls people over from across the department with big animals, big landscapes and a halftone texture that ties stock, shoot footage and graphics together. Learn answers the pickup with a TOLD YOU hit, then kip leather, comfort fit and craftsmanship, each title cut against flash frames from the Attract world."
+      ]
+    },
+    {
+      "t": "gallery",
+      "h": "",
+      "items": [
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Attract still 02.webp",
+          "Attract loop still"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Attract still 05.webp",
+          "Attract loop still"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Learn still 06.webp",
+          "Learn loop still"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Learn still 07.webp",
+          "Learn loop still"
+        ]
+      ]
+    },
+    {
+      "t": "sec",
+      "id": "store",
+      "n": "05",
+      "kicker": "In Store",
+      "h": "Live at<br>House of Sport.",
+      "p": [
+        "The loops went live on December 1 at Dick's House of Sport in Baton Rouge, the first 44 Pro Lift and Learn fixture. The clip below is shot in store: pick up the glove and the screen switches to Learn."
+      ]
+    },
+    {
+      "t": "loop",
+      "frame": "phone",
+      "ratio": "9/16",
+      "tabs": "Choose a clip",
+      "items": [
+        {
+          "label": "Pick one up",
+          "src": "/ASSETS/VIDEO/44-pro-dsg/in-store-2082.mp4",
+          "poster": "/ASSETS/VIDEO/44-pro-dsg/in-store-2082-poster.webp",
+          "alt": "Phone video in store: a shopper lifts the 44 Pro glove and the screen switches to the Learn loop"
+        },
+        {
+          "label": "Walk up",
+          "src": "/ASSETS/VIDEO/44-pro-dsg/in-store-2060.mp4",
+          "poster": "/ASSETS/VIDEO/44-pro-dsg/in-store-2060-poster.webp",
+          "alt": "Phone video walking through the House of Sport baseball department up to the 44 Pro screen"
+        }
+      ]
+    },
+    {
+      "t": "gallery",
+      "h": "",
+      "items": [
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Lift and Learn in store House of Sport 2.webp",
+          "The 44 Pro screen on the House of Sport glove wall"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Lift and Learn in store House of Sport 4.webp",
+          "Pick one up and feel Elite, live on the glove wall"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Lift and Learn in store House of Sport 3.webp",
+          "The 44 Pro shield beat on the shelf screen"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Lift and Learn in store House of Sport 5.webp",
+          "The 44 Pro screen in store"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG House of Sport baseball department.webp",
+          "The House of Sport baseball department, with the 44 Pro screen on the back wall"
+        ]
+      ]
+    },
+    {
+      "t": "sec",
+      "id": "afterlife",
+      "n": "06",
+      "kicker": "Afterlife",
+      "h": "The logo loop went<br>to 44pro.com.",
+      "p": [
+        "After delivery, 44 Pro asked to reuse the plate logo animation as a homepage video for its Black Friday push. I rebuilt it as a clean 15 second loop in 16:9 and 9:16, with mocks showing exactly how it would sit on the site."
+      ]
+    },
+    {
+      "t": "loop",
+      "ratio": "16/9",
+      "items": [
+        {
+          "label": "16:9",
+          "src": "/ASSETS/VIDEO/44-pro-dsg/plate-loop-16x9.mp4",
+          "poster": "/ASSETS/VIDEO/44-pro-dsg/plate-loop-16x9-poster.webp",
+          "alt": "The 44 Pro plate logo loop in chrome, 16:9"
+        }
+      ]
+    },
+    {
+      "t": "bleed",
+      "img": "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro plate loop homepage mock desktop.webp",
+      "alt": "Plate logo loop placed in the 44pro.com homepage hero for Black Friday",
+      "cap": "Homepage mock · 44pro.com, Black Friday"
+    },
+    {
+      "t": "gallery",
+      "h": "Social cutdowns",
+      "items": [
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Attract social comp.webp",
+          "Attract loop social comp, 3:4"
+        ],
+        [
+          "/ASSETS/IMAGES/PAGES/Case Studies/44 Pro DSG/44 Pro DSG Learn social comp.webp",
+          "Learn loop social comp, 3:4"
+        ]
+      ]
+    },
+    {
+      "t": "credits",
+      "h": "Credit",
+      "owned": [
+        "Concept, treatment and storyboards for both loops",
+        "LED volume wall production and direction",
+        "Motion design, edit and finishing",
+        "ProRes masters and 1200 x 400 screen deliverables",
+        "Plate logo loop and the 44pro.com homepage cuts"
+      ],
+      "collabTitle": "With 44 Pro",
+      "collab": [
+        "Brief, product, and 8K glove b-roll from the 44 Pro brand team",
+        "Shoot day crew support on the LED wall"
+      ]
+    },
+    {
+      "t": "note",
+      "p": "Budget, brief documents and retail partnership details belong to 44 Pro and are not published here."
+    }
+  ]
+}

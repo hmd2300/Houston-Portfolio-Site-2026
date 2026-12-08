@@ -59,6 +59,10 @@
       "heading": "Selected work",
       "links": [
         {
+          "to": "cs-44pro",
+          "label": "44 Pro at House of Sport"
+        },
+        {
           "to": "cs-fender",
           "label": "Fender Studio Pro"
         },
