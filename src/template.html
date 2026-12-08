@@ -1393,6 +1393,25 @@ footer:hover .foot-mark{opacity:1}
 .cs-next:hover{background:var(--hb,var(--sec,var(--chart)));border-color:transparent;color:var(--hf,var(--black));transform:translateY(-3px)}
 .cs-next svg{width:13px;height:13px}
 
+/* ---------- self-hosted loop ----------
+   Plays at its own shape (--ar). The "fixture" frame draws the retail shelf
+   screen around it, so an odd ratio reads as the point, not a mistake. */
+.cs-loop{margin:clamp(24px,4vw,48px) 0}
+.cs-loop-screen{position:relative;aspect-ratio:var(--ar,16/9);overflow:hidden;border-radius:4px;background:#000}
+.cs-loop-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cs-loop.fixture .cs-loop-screen{
+  border-radius:6px;border:clamp(8px,1.2vw,14px) solid #15161c;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 28px 60px -24px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.cs-loop.fixture::after{
+  content:"";display:block;height:clamp(10px,1.4vw,18px);margin:0 4%;
+  background:linear-gradient(#2a2b33,#121318);border-radius:0 0 6px 6px;
+}
+.cs-loop-tabs{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border:1px solid var(--line);border-radius:40px}
+.cs-loop-tabs button{font:inherit;background:none;border:0;cursor:pointer;min-width:88px;min-height:44px;padding:0 18px;border-radius:40px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);transition:background .3s ease,color .3s ease}
+.cs-loop-tabs button[aria-pressed="true"]{background:var(--sec,var(--chart));color:var(--black)}
+.cs-loop .cap{margin-top:12px}
 /* ---------- about portrait ---------- */
 .about-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,48px);align-items:start}
 .about-grid .about-copy{max-width:880px}
@@ -2070,7 +2089,7 @@ const DEFERRED = {
   'photo':  ['#view-photo  [data-grid]', () => shuffle(PHOTO)]
 };
 function fillDeferred(view){
-  if (STUDY_PAGES[view]) buildStudy(view);
+  if (STUDY_PAGES[view]){ buildStudy(view); wireLoops(); }
   if (view === 'video') buildFilms();
   if (view === 'case-studies') buildStudyCards();
   const entry = DEFERRED[view];
@@ -2298,6 +2317,15 @@ function buildStudy(key){
         `<div class="credit-col"><h4>Owned</h4><ul>${b.owned.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>` +
         `<div class="credit-col collab"><h4>${esc(b.collabTitle||'Collaborative')}</h4><ul>${b.collab.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>` +
         `</div>`;
+    } else if (b.t === 'loop'){
+      /* a silent loop at its true shape, self-hosted: for pieces made for
+         screens YouTube cannot frame, like a 3:1 shelf display */
+      out += (b.h ? `<h3 class="cs-sub">${esc(b.h)}</h3>` : '') +
+        `<figure class="cs-loop${b.frame ? ' ' + b.frame : ''}" data-loop="" style="--ar:${b.ratio}">` +
+        `<div class="cs-loop-screen"><video muted="" loop="" playsinline="" preload="metadata" poster="${b.items[0].poster}" src="${b.items[0].src}" aria-label="${esc(b.items[0].alt)}"></video></div>` +
+        (b.items.length > 1 ? `<div class="cs-loop-tabs" role="group" aria-label="${esc(b.tabs || 'Choose a version')}">` +
+          b.items.map((it, i) => `<button type="button" data-src="${it.src}" data-poster="${it.poster}" data-alt="${esc(it.alt)}" aria-pressed="${i === 0}">${esc(it.label)}</button>`).join('') + `</div>` : '') +
+        (b.cap ? `<figcaption class="cap">${esc(b.cap)}</figcaption>` : '') + `</figure>`;
     } else if (b.t === 'note'){
       out += `<div class="cs-note">${esc(b.p)}</div>`;
     }
@@ -3110,6 +3138,28 @@ wireFilmLoops();   /* runs now if the page was pre-rendered, otherwise after bui
     ratios.forEach(b => b.addEventListener('click', () => { if (b.dataset.cutsRatio === ratio) return; ratio = b.dataset.cutsRatio; sync(); if (frameEl) play(); }));
   });
 })();
+/* ---------- self-hosted loops in case studies ----------
+   Play while on screen, pause once off it. With reduced motion they stay
+   still and offer the player's own controls instead. Tabs swap the clip. */
+const loopVidIO = new IntersectionObserver(es => es.forEach(en => {
+  const v = en.target;
+  if (en.isIntersecting){ const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+}), { threshold: .25 });
+function wireLoops(){
+  document.querySelectorAll('[data-loop] video').forEach(v => {
+    if (v.dataset.wired) return; v.dataset.wired = '1';
+    if (reduced) v.controls = true; else loopVidIO.observe(v);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cs-loop-tabs button');
+  if (!b || b.getAttribute('aria-pressed') === 'true') return;
+  const fig = b.closest('[data-loop]'), v = fig.querySelector('video');
+  fig.querySelectorAll('.cs-loop-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  v.poster = b.dataset.poster; v.src = b.dataset.src; v.setAttribute('aria-label', b.dataset.alt);
+  if (!reduced){ const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+});
+wireLoops();
 /* click to play, with sound, on the video page and inside case studies */
 document.addEventListener('click', e => {
   const fig = e.target.closest('.cs-video[data-csvid]');

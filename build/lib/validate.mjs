@@ -7,7 +7,7 @@ import { THUMB, VIEW } from './html.mjs';
 
 import { CORE_PAGES, SECTIONS, LINKS } from './content.mjs';
 const RESERVED = ['/contact/', '/faq/', '/about/', '/privacy/', '/accessibility/', '/brand-standards/', '/assets/', '/ebay/', '/admin/'];
-const BLOCKS = ['sec', 'owned', 'stats', 'video', 'videos', 'bleed', 'people', 'reel', 'gallery', 'note', 'compare', 'duo', 'duocard', 'credits', 'boards', 'steps'];
+const BLOCKS = ['sec', 'owned', 'stats', 'video', 'videos', 'bleed', 'people', 'reel', 'gallery', 'note', 'compare', 'duo', 'duocard', 'credits', 'boards', 'steps', 'loop'];
 const YT = /^[A-Za-z0-9_-]{11}$/;
 const DASH = String.fromCharCode(0x2014);
 
@@ -161,6 +161,16 @@ export function validate(c, ROOT) {
       if (b.yt) youtube(bw, b.yt);
       if (b.t === 'bleed') image(bw, b.img, { variants: ['VIEW'] });
       if (['reel', 'boards', 'gallery'].includes(b.t)) (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: b.t === 'gallery' ? ['THUMBS'] : ['VIEW'] }));
+      if (b.t === 'loop'){
+        if (!/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(b.ratio || '')) err(bw, 'ratio should look like 3/1 or 16/9.');
+        if (b.frame && b.frame !== 'fixture') err(bw, 'frame can only be "fixture".');
+        if (!Array.isArray(b.items) || !b.items.length) err(bw, 'needs at least one clip.');
+        (b.items || []).forEach((it, k) => { const cw = `${bw}, clip ${k + 1}`;
+          if (!/^\/ASSETS\/VIDEO\/[\w.\/-]+\.mp4$/.test(it.src || '')) err(cw, 'should be an .mp4 in ASSETS/VIDEO, with no spaces in its name.');
+          else if (!has(it.src)) err(cw, `file not found: ${it.src}`);
+          else { const mb = fs.statSync(path.join(ROOT, it.src)).size / 1048576; if (mb > 8) err(cw, `is ${mb.toFixed(1)} MB. Keep loops under 8 MB so the page stays fast.`); }
+          image(`${cw} poster`, it.poster, { variants: [] }); alt(`${cw} description`, it.alt); if (b.items.length > 1) text(`${cw} label`, it.label); });
+      }
       if (b.t === 'duo') (b.items || []).forEach(([src], k) => image(`${bw}, image ${k + 1}`, src, { variants: ['VIEW'] }));
       if (b.t === 'compare') (b.pairs || []).forEach((p, k) => { image(`${bw}, pair ${k + 1} first image`, p.a, { variants: ['VIEW'] }); image(`${bw}, pair ${k + 1} second image`, p.b, { variants: ['VIEW'] }); });
       if (b.t === 'people') (b.items || []).forEach((it, k) => image(`${bw}, person ${k + 1}`, it[4]));
