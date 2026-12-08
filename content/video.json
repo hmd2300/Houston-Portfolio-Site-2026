@@ -54,16 +54,6 @@
           "tall": "tpk5Br07BoA"
         },
         {
-          "name": "Nurture",
-          "wide": "y5cZmU-3OF0",
-          "tall": "e-RtapJ1TkE"
-        },
-        {
-          "name": "Gather",
-          "wide": "SLCSWGaCtuU",
-          "tall": "20LQfYy3n_o"
-        },
-        {
           "name": "Focus",
           "wide": "0q_dnWv5xtc",
           "tall": "YnePTvqmaQw"
@@ -72,6 +62,16 @@
           "name": "Mornings",
           "wide": "lsYo72yXTO4",
           "tall": "mn0REmvXU1o"
+        },
+        {
+          "name": "Gather",
+          "wide": "SLCSWGaCtuU",
+          "tall": "20LQfYy3n_o"
+        },
+        {
+          "name": "Nurture",
+          "wide": "y5cZmU-3OF0",
+          "tall": "e-RtapJ1TkE"
         }
       ]
     }
